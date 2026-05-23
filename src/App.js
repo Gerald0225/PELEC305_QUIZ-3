@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 
+const API_URL = "https://notgrld0225.pythonanywhere.com/api/tasks/";
+
 function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
@@ -9,7 +11,7 @@ function App() {
   // FETCH TASKS
   const fetchTasks = async () => {
     try {
-      const res = await fetch("https://notgrld0225.pythonanywhere.com/api/tasks/");
+      const res = await fetch(API_URL);
       const data = await res.json();
       setTasks(data);
     } catch (error) {
@@ -28,7 +30,7 @@ function App() {
     try {
       if (editId) {
         // UPDATE TASK
-        await fetch(`http://127.0.0.1:8000/api/tasks/${editId}/`, {
+        await fetch(`${API_URL}${editId}/`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -41,7 +43,7 @@ function App() {
         setEditId(null);
       } else {
         // ADD TASK
-        await fetch("http://127.0.0.1:8000/api/tasks/", {
+        await fetch(API_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -60,7 +62,7 @@ function App() {
     }
   };
 
-  // EDIT TASK (load into input)
+  // EDIT TASK
   const handleEdit = (task) => {
     setTitle(task.title);
     setEditId(task.id);
@@ -69,7 +71,7 @@ function App() {
   // TOGGLE COMPLETE / UNDO
   const toggleComplete = async (task) => {
     try {
-      await fetch(`http://127.0.0.1:8000/api/tasks/${task.id}/`, {
+      await fetch(`${API_URL}${task.id}/`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -89,10 +91,8 @@ function App() {
     <div className="container">
       <div className="card">
 
-        {/* TITLE */}
         <h1>Task Manager</h1>
 
-        {/* INPUT SECTION */}
         <div className="input-group">
           <input
             type="text"
@@ -105,7 +105,6 @@ function App() {
           </button>
         </div>
 
-        {/* TO DO SECTION */}
         <h3>TO DO</h3>
         <ul>
           {tasks
@@ -115,18 +114,13 @@ function App() {
                 <span>{task.title}</span>
 
                 <div>
-                  <button onClick={() => handleEdit(task)}>
-                    Edit
-                  </button>
-                  <button onClick={() => toggleComplete(task)}>
-                    Done
-                  </button>
+                  <button onClick={() => handleEdit(task)}>Edit</button>
+                  <button onClick={() => toggleComplete(task)}>Done</button>
                 </div>
               </li>
             ))}
         </ul>
 
-        {/* COMPLETED SECTION */}
         <h3>COMPLETED</h3>
         <ul>
           {tasks
