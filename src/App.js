@@ -9,7 +9,7 @@ function App() {
   // FETCH TASKS
   const fetchTasks = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/tasks/");
+      const res = await fetch("https://notgrld0225.pythonanywhere.com/api/tasks/");
       const data = await res.json();
       setTasks(data);
     } catch (error) {
